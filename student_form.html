@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <form id="myform">
+            <table class="formtable" border="1">
+                <tr>
+                    <td>
+                        <h5>Name</h5>
+                    </td>
+                    <td><input class="in" type="text" name="" id="name" required></td>
+                </tr>
+                <tr>
+                    <td>
+                        <h5>Age</h5>
+                    </td>
+                    <td><input class="in" type="number" name="" id="age" required></td>
+                </tr>
+                <tr>
+                    <td>
+                        <h5>Gender</h5>
+                    </td>
+                    <td><select class="in" name="Gender" id="Gender" aria-valuetext="select" required>
+                            <option value=></option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <!-- <select value="1">Male</select>
+                <select value="2">Female</select> -->
+                    </td>
+
+                </tr>
+                <tr>
+                    <td>
+                        <h5>Course</h5>
+                    </td>
+                    <td><select class="in" name="Course" id="Course" aria-valuetext="select" required>
+                            <option value=></option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h5>E-mail</h5>
+                    </td>
+                    <td><input class="in" type="email" name="email" id="email" required></td>
+                </tr>
+                <td>
+                    <button style="height: 25px; text-align: center;" onclick="updatetable(event)" type="submit" name=""
+                        id="sum">Summit</button>
+                </td>
+            </table>
+        </form>
+
+    </div>
+    <table id="data" border="1" style="border-radius: 5px;">
+        <tr>
+            <th>
+                <h4>Name</h4>
+            </th>
+            <th>
+                <h4>Age</h4>
+            </th>
+            <th>
+                <h4>Course</h4>
+            </th>
+            <th>
+                <h4>Gender</h4>
+            </th>
+            <th>
+                <h4>E-mail</h4>
+            </th>
+            <th>
+                <h4>Action</h4>
+            </th>
+        </tr>
+        </table>
+</body>
+
+<script>
+    // function saves() {
+    //     var name = document.querySelector("#name")
+    //     var age = document.querySelector("#age")
+    //     var Gender = document.querySelector("#Gender")
+    //     var Course = document.querySelector("#Course")
+    //     var email = document.querySelector("#email")
+    //     var input = document.querySelectorAll(".in")
+    // console.log(input[0].value)
+    // function view(){
+    // }
+
+    // if(input != undefined){
+    //     console.log(name.value)
+    //     console.log(age.value)
+    //     console.log(Gender.value)
+    //     console.log(Course.value)
+    //     console.log(email.value)
+    // }
+    // else{
+    //     console.log("Please select all the option")
+    // }
+
+
+    // }
+
+
+    // document.getElementById("myform").addEventListener("submit", function (event) {
+    //     event.preventDefault()
+
+    //     const inputs = document.querySelectorAll(".in")
+    //     let allValid = true
+
+
+    //     inputs.forEach(input => {
+    //         const value = input.value
+    //         if (value === null || value === undefined || value.trim() === "") {
+    //             allValid = false;
+    //             // input.classList.add("input-error");
+    //         }
+    //     });
+
+    //     if (!allValid) {
+    //             alert("Please fill all the fields correctly.");
+    //         } else {
+    //             alert("Form submitted successfully!");
+    //             // You can proceed with further actions here
+    //         }
+    //     });
+
+
+
+    function updatetable(event) {
+        console.log(event)
+        event.preventDefault(); // Stop form from submitting
+
+        const inputs = document.querySelectorAll(".in");
+        let allValid = true;
+
+        // Clear old error borders
+        inputs.forEach(input => input.classList.remove("input-error"));
+
+        inputs.forEach(input => {
+            const value = input.value;
+
+            console.log(input.value)
+
+            if (value === null || value === undefined || value.trim() === "") {
+                allValid = false;
+                input.classList.add("input-error"); // Highlight the field
+            }
+        });
+
+        if (!allValid) {
+            alert("Please fill in all required fields.");
+        } else {
+            alert("Form is valid. You can proceed.");
+            // You can proceed to save or submit data here
+            var table = document.getElementById("data")
+            var tr = document.createElement("tr")
+            inputs.forEach(input => {
+                var td = document.createElement("td")
+                td.innerHTML = `<p>${input.value}</p>`
+                tr.append(td)
+            })
+            var td = document.createElement("td")
+                td.innerHTML = `<button style="height: 25px; text-align: center;" type="submit" onclick="deletes(event)" name=""
+                        id="deletebtn">Delete</button>`
+                tr.append(td)
+            table.append(tr)
+
+        }
+    }
+
+    function deletes(event){
+        var deletebtn = document.getElementById("deletebtn")
+        event.target.parentElement.parentElement.remove()
+    }
+
+
+
+</script>
+
+</html>
